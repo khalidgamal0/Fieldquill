@@ -1,0 +1,10 @@
+{
+  "name": "framenote",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": { "dev": "vite", "build": "vite build", "preview": "vite preview" },
+  "dependencies": { "firebase": "^12.5.0" },
+  "devDependencies": { "vite": "^6.0.0" }
+}
