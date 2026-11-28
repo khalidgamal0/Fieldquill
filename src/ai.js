@@ -19,10 +19,15 @@ function init() {
     projectId: env.VITE_FIREBASE_PROJECT_ID, appId: env.VITE_FIREBASE_APP_ID,
   });
   // AI Logic requires App Check: debug token on localhost, reCAPTCHA v3 in production.
-  if (env.VITE_APPCHECK_DEBUG_TOKEN) {
-    self.FIREBASE_APPCHECK_DEBUG_TOKEN = env.VITE_APPCHECK_DEBUG_TOKEN === "true" ? true : env.VITE_APPCHECK_DEBUG_TOKEN;
+  // The debug token is used ONLY by the dev server (env.DEV), so it can never end up in a production bundle.
+  const debugToken = env.DEV ? env.VITE_APPCHECK_DEBUG_TOKEN : "";
+  if (debugToken) {
+    self.FIREBASE_APPCHECK_DEBUG_TOKEN = debugToken === "true" ? true : debugToken;
   }
-  initializeAppCheck(app, { provider: new ReCaptchaV3Provider(env.VITE_APPCHECK_SITE_KEY || "unset"), isTokenAutoRefreshEnabled: true });
+  // Only start App Check when a debug token or a site key is configured (a demo host without App Check enforcement skips it).
+  if (debugToken || env.VITE_APPCHECK_SITE_KEY) {
+    initializeAppCheck(app, { provider: new ReCaptchaV3Provider(env.VITE_APPCHECK_SITE_KEY || "unset"), isTokenAutoRefreshEnabled: true });
+  }
   const ai = getAI(app, { backend: new GoogleAIBackend() });
 
   const S = Schema;

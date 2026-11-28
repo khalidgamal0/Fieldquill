@@ -28,5 +28,8 @@ For small teams and solo workers with weak internet and private records: routine
 ## What's next
 Photo notes (multimodal), more languages on-device as Chrome adds them, Android.
 
+## Code
+Public repository (Apache-2.0): https://github.com/khalidgamal0/Fieldquill
+
 ## Built during the contest
 The whole project was created during the submission period. Pre-existing code: none. Tools: Vite, Firebase JS SDK. Built by Khalid Gamal with AI-tool assistance under his direction: the idea, product decisions and testing are his.

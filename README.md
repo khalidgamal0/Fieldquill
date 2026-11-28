@@ -12,7 +12,7 @@ All AI code is in [`src/ai.js`](src/ai.js), using the `firebase/ai` Web SDK:
 - `PREFER_IN_CLOUD` for questions across all notes.
 - `initializeDeviceModel()` on a button click, with download progress.
 - `result.response.inferenceSource` to show where each answer ran.
-- Firebase App Check (required by AI Logic): debug token on localhost, reCAPTCHA v3 in production.
+- Firebase App Check: debug token on localhost, reCAPTCHA v3 when a site key is set. The debug token is read only by the dev server and is never included in a production build. If no site key is set (for example a public demo host without App Check enforcement) the app skips App Check and relies on the API key referrer restriction.
 - The cloud model name is set explicitly (`gemini-3.5-flash-lite`, override with `VITE_CLOUD_MODEL`).
 
 ## Features
@@ -27,6 +27,8 @@ Notes are stored only in your browser. "Summarize" sends a note to the cloud onl
 
 ## Run it
 Requirements: desktop Chrome 139+ (on-device AI is desktop Chrome only; see Chrome's hardware requirements, about 22 GB free disk and a capable GPU), Node 20+, a Firebase project.
+
+Get the code: `git clone https://github.com/khalidgamal0/Fieldquill.git && cd Fieldquill`
 
 1. In the [Firebase console](https://console.firebase.google.com): create a project, open **AI Logic**, click Get started, choose the Gemini Developer API, and add a Web app.
 2. In **App Check**, register the web app. Run the app once, copy the debug token printed in the browser console, add it under App Check > Manage debug tokens, and enforce App Check for AI Logic.
